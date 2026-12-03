@@ -60,10 +60,17 @@ details.sol summary{color:var(--bp)}
 .hide{display:none!important}
 mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
 table{border-collapse:collapse;margin:6px 0;font-size:15px}td,th{border:1px solid var(--line);padding:4px 10px;text-align:left}
+.mnav{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.mnav a,.mnav span{display:inline-flex;align-items:center;gap:6px;font:600 15px "Source Sans 3",system-ui,sans-serif;text-decoration:none;border-radius:999px;padding:8px 16px;min-height:44px;border:1px solid}
+.mnav .mid{margin:0 auto}
+.top .mnav{margin-bottom:22px}.top .mnav a{color:#fff;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.08)}.top .mnav a:hover{background:rgba(255,255,255,.18)}.top .mnav span{color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.2)}
+.foot{max-width:860px;margin:8px auto 0;padding-top:20px;border-top:1px solid var(--line)}.foot .mnav a{color:var(--bp);border-color:var(--line);background:var(--card)}.foot .mnav a:hover{border-color:var(--bp)}.foot .mnav span{color:var(--mut);border-color:var(--line);opacity:.7}
+.mnav a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media(max-width:600px){body{font-size:16px}.box{padding:14px}.card{font-size:18px;min-height:240px}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style></head><body>
 <header class="top"><div class="in">
+<div class="mnav" role="navigation" aria-label="Module navigation"><span aria-disabled="true">← Previous</span><a class="mid" href="../">☰ All modules</a><span aria-disabled="true" title="Module 2 is coming soon">Next: Module 2 (soon) →</span></div>
 <h1>Dimensional Analysis &amp; Conservation Laws</h1>
 <p>EGN 6430 Module 01 study set: dimensions and units, homogeneity, Buckingham Pi, similarity and scaling, plus mass and energy balances. Hints and solutions stay folded until you open them.</p>
 <div class="stats"><span><b id="sEx">0</b>exercises done</span><span><b id="sQz">–</b>quiz score</span><span><b id="sFc">0</b>cards known</span></div>
@@ -90,7 +97,9 @@ table{border-collapse:collapse;margin:6px 0;font-size:15px}td,th{border:1px soli
 <div class="ctl"><button class="btn" id="fcPrev">← Prev</button><button class="btn" id="fcBad">Still learning</button><button class="btn pri" id="fcGood">I know it</button><button class="btn" id="fcNext">Next →</button></div>
 <p class="lead" id="fcPos" style="text-align:center;margin-top:10px"></p>
 </section>
-</div></main>
+</div>
+<footer class="foot"><div class="mnav" role="navigation" aria-label="Module navigation"><span aria-disabled="true">← Previous</span><a class="mid" href="../">☰ All modules</a><span aria-disabled="true" title="Module 2 is coming soon">Next: Module 2 (soon) →</span></div></footer>
+</main>
 <script>
 {
 const EX=[
