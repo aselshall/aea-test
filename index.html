@@ -1,0 +1,201 @@
+TEST`${x}`<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dimensional Analysis Study Set</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm study companion, an engineer's problem pad
+   IDEA: blueprint-ruled calculation sheet — problems worked in boxes, answers folded under
+   PICTURE: the working tool itself (exercises / quiz / cards) right under a short title strip
+   COLOUR and TYPE: blueprint blue + white paper + pencil-orange accent; Archivo titles, Source Sans body
+   LAYOUT: blueprint title band, sticky tab row, one 860px column of problem boxes */
+:root{color-scheme:light dark;--bg:light-dark(#f7f9fb,#0d151e);--ink:light-dark(#15202b,#e5ecf3);--mut:light-dark(#566573,#9aabbb);--card:light-dark(#fff,#142130);--line:light-dark(#d5dee7,#26384a);--bp:light-dark(#1b4d86,#6fa7e6);--bpd:#123a68;--acc:light-dark(#c9541f,#f08a55);--ok:light-dark(#1d7a46,#5fd08e);--bad:light-dark(#b3261e,#ff8a80);--soft:light-dark(#eaf1f8,#182a3c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.top{background:var(--bpd);color:#fff;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;padding:clamp(28px,4vw,52px) max(5vw,16px) 22px}
+.top .in,.wrap{max-width:860px;margin:0 auto}
+.top h1{font-size:clamp(32px,5vw,46px);font-weight:800}
+.top p{margin:10px 0 0;color:#cfe0f3;max-width:62ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:15px;color:#e6f0fb}
+.stats b{font-size:20px;font-family:Archivo;color:#fff;margin-right:4px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav button{flex:none;font:600 16px "Source Sans 3";background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);padding:12px 14px;min-height:48px;cursor:pointer}
+nav button[aria-selected=true]{color:var(--bp);border-color:var(--acc)}
+main{padding:24px max(5vw,16px) 64px}
+.lead{color:var(--mut);margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip,.btn{font:600 15px "Source Sans 3";border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--bp);color:#fff;border-color:var(--bp)}
+.btn.pri{background:var(--bp);border-color:var(--bp);color:#fff}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:16px}
+.box.done{border-color:var(--ok)}
+.bh{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.box h3{font-size:19px}
+.tag{font-size:13px;color:var(--bp);background:var(--soft);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.q{margin:10px 0 6px}
+details{border-top:1px dashed var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:600;color:var(--acc);min-height:36px;display:flex;align-items:center;list-style:none}
+summary::before{content:"+";display:inline-block;width:1.2em;font-weight:700}
+details[open]>summary::before{content:"−"}
+details.sol summary{color:var(--bp)}
+.dv{padding:4px 0 8px 1.2em}
+.mk{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mut);cursor:pointer;min-height:36px}
+.mk input{width:20px;height:20px;accent-color:var(--ok)}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opt{text-align:left;font:16px "Source Sans 3";background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer}
+.opt.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.opt.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.opt:disabled{cursor:default;opacity:1;color:var(--ink)}
+.fb{margin:6px 0 0;font-size:16px}.fb b.r{color:var(--ok)}.fb b.w{color:var(--bad)}
+.bar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden;margin:6px 0 18px}.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.card{min-height:280px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px 24px;cursor:pointer;border:2px solid var(--bp);border-radius:14px;background:var(--card);background-image:linear-gradient(var(--soft) 1px,transparent 1px);background-size:100% 30px;font-size:20px;user-select:none}
+.card.back{border-color:var(--acc)}
+.card small{display:block;font-size:13px;color:var(--mut);margin-bottom:12px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.hide{display:none!important}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+table{border-collapse:collapse;margin:6px 0;font-size:15px}td,th{border:1px solid var(--line);padding:4px 10px;text-align:left}
+@media(max-width:600px){body{font-size:16px}.box{padding:14px}.card{font-size:18px;min-height:240px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style></head><body>
+<header class="top"><div class="in">
+<h1>Dimensional Analysis &amp; Conservation Laws</h1>
+<p>EGN 6430 Module 01 study set: dimensions and units, homogeneity, Buckingham Pi, similarity and scaling, plus mass and energy balances. Hints and solutions stay folded until you open them.</p>
+<div class="stats"><span><b id="sEx">0</b>exercises done</span><span><b id="sQz">–</b>quiz score</span><span><b id="sFc">0</b>cards known</span></div>
+</div></header>
+<nav><div class="wrap" role="tablist">
+<button role="tab" data-t="ex" aria-selected="true">Exercises</button>
+<button role="tab" data-t="qz" aria-selected="false">Quiz</button>
+<button role="tab" data-t="fc" aria-selected="false">Flashcards</button>
+</div></nav>
+<main><div class="wrap">
+<section id="ex">
+<p class="lead">Work each problem on paper first. Open Hint 1, then Hint 2 only if you're stuck, and open the solution last.</p>
+<div class="chips" id="exChips"></div><div id="exList"></div>
+</section>
+<section id="qz" class="hide">
+<p class="lead">Pick an answer to see whether it's right. Each question has an optional hint.</p>
+<div class="bh"><span id="qzScore">0 answered</span><button class="btn" id="qzReset">Reset quiz</button></div>
+<div class="bar"><i id="qzBar" style="width:0"></i></div><div id="qzList"></div>
+</section>
+<section id="fc" class="hide">
+<p class="lead">Click the card (or press Space) to flip it. Arrow keys move between cards. Mark the ones you know and drill the rest.</p>
+<div class="chips"><button class="chip" id="fcAll" aria-pressed="true">All cards</button><button class="chip" id="fcRev" aria-pressed="false">Still learning only</button><button class="chip" id="fcShuf" aria-pressed="false">Shuffle</button></div>
+<div class="card" id="card" tabindex="0" role="button" aria-label="Flip card"></div>
+<div class="ctl"><button class="btn" id="fcPrev">← Prev</button><button class="btn" id="fcBad">Still learning</button><button class="btn pri" id="fcGood">I know it</button><button class="btn" id="fcNext">Next →</button></div>
+<p class="lead" id="fcPos" style="text-align:center;margin-top:10px"></p>
+</section>
+</div></main>
+<script>
+{
+const EX=[
+{c:'Dimensions & units',t:'Build a dimension table',q:String.raw`Express each quantity in primary dimensions (M, L, T) and give its SI unit: specific weight $\gamma$, shear stress $\tau$, dynamic viscosity $\mu$ (from $\tau=\mu\,du/dy$), kinematic viscosity $\nu=\mu/\rho$, power $P$, and surface tension $\sigma$ (force per unit length).`,h:[String.raw`Start from force: $F=ma\Rightarrow MLT^{-2}$. Almost everything else is force or energy divided by something.`,String.raw`For viscosity, rearrange $\mu=\tau/(du/dy)$. The velocity gradient $du/dy$ has dimensions $T^{-1}$.`],s:String.raw`<table><tr><th>Quantity</th><th>Dimensions</th><th>SI unit</th></tr><tr><td>$\gamma=\rho g$</td><td>$ML^{-2}T^{-2}$</td><td>N/m³</td></tr><tr><td>$\tau=F/A$</td><td>$ML^{-1}T^{-2}$</td><td>Pa</td></tr><tr><td>$\mu=\tau/(du/dy)$</td><td>$ML^{-1}T^{-1}$</td><td>Pa·s = kg/(m·s)</td></tr><tr><td>$\nu=\mu/\rho$</td><td>$L^{2}T^{-1}$</td><td>m²/s</td></tr><tr><td>$P=W/t$</td><td>$ML^{2}T^{-3}$</td><td>W</td></tr><tr><td>$\sigma=F/L$</td><td>$MT^{-2}$</td><td>N/m</td></tr></table>Notice that $\nu$ has no mass dimension. It's a "diffusivity" of momentum, with the same dimensions as any diffusion coefficient.`},
+{c:'Dimensions & units',t:'Dimension of a radiation constant',q:String.raw`Radiant heat flux from a black body is $q=\sigma T^{4}$, where $q$ is in W/m² and $T$ is absolute temperature. Use dimensional analysis to find the dimensions and SI units of the Stefan–Boltzmann constant $\sigma$.`,h:[String.raw`Write W/m² in primary dimensions first. A watt is J/s.`,String.raw`Temperature is its own primary dimension, $\Theta$. Solve $\sigma=q/T^4$.`],s:String.raw`$q=\dfrac{ML^2T^{-3}}{L^2}=MT^{-3}$, so $\sigma=\dfrac{MT^{-3}}{\Theta^{4}}=MT^{-3}\Theta^{-4}$, i.e. W·m⁻²·K⁻⁴ (= kg·s⁻³·K⁻⁴). This is the same reasoning the exam uses to show $R$ in $PV=nRT$ has units J/(mol·K).`},
+{c:'Dimensions & units',t:'Empirical constants have dimensions too',q:String.raw`Manning's equation (SI) is $V=\dfrac{1}{n}R^{2/3}S^{1/2}$, with $V$ the mean velocity, $R$ the hydraulic radius and $S$ the slope. (a) What are the dimensions of Manning's $n$? (b) Why does the US-customary form carry a factor of 1.49?`,h:[String.raw`Slope $S$ is a ratio of lengths, so it's dimensionless.`,String.raw`Solve for $n=R^{2/3}S^{1/2}/V$. For (b), think about what happens to $L^{1/3}$ when you switch from metres to feet.`],s:String.raw`(a) $n=\dfrac{L^{2/3}}{LT^{-1}}=TL^{-1/3}$, units s·m$^{-1/3}$. So $n$ isn't dimensionless, even though it's tabulated as a plain number.<br>(b) Because $n$ carries $L^{-1/3}$, keeping the same tabulated $n$ in feet needs the conversion $(3.2808\ \text{ft/m})^{1/3}=1.486\approx1.49$. That's a direct consequence of $n$ having dimensions.`},
+{c:'Dimensions & units',t:'Aquifer transmissivity from the Thiem equation',q:String.raw`Steady flow to a well in a confined aquifer follows $Q=\dfrac{2\pi T\,(h_2-h_1)}{\ln(r_2/r_1)}$, with $Q$ the pumping rate $[L^3T^{-1}]$, heads $h$ and radii $r$. Find the dimensions of transmissivity $T$. Then check that $T=Kb$ is consistent, where $K$ is hydraulic conductivity and $b$ is aquifer thickness.`,h:[String.raw`$2\pi$ and the logarithm of a length ratio are both dimensionless.`,String.raw`Recall from Darcy's law ($Q=-KA\,dh/dL$) that $K$ has dimensions $LT^{-1}$.`],s:String.raw`$T=\dfrac{Q\ln(r_2/r_1)}{2\pi(h_2-h_1)}\Rightarrow\dfrac{L^3T^{-1}}{L}=L^2T^{-1}$ (m²/day in practice). Check: $Kb=(LT^{-1})(L)=L^2T^{-1}$ ✓.`},
+{c:'Homogeneity',t:'Bernoulli as energy per unit volume',q:String.raw`Show that $p+\tfrac12\rho v^2+\rho g z=E_v$ is dimensionally homogeneous, and identify the unit of $E_v$ in two equivalent ways.`,h:[String.raw`Pressure is force over area: $ML^{-1}T^{-2}$.`,String.raw`Check $\rho v^2$ and $\rho g z$ separately. You should get the same as pressure. Then compare J/m³ with N/m².`],s:String.raw`$p:\ ML^{-1}T^{-2}$; $\ \rho v^2:\ (ML^{-3})(L^2T^{-2})=ML^{-1}T^{-2}$; $\ \rho g z:\ (ML^{-3})(LT^{-2})(L)=ML^{-1}T^{-2}$. Every term matches, so the equation is homogeneous. $E_v$ is in Pa = N/m² = (N·m)/m³ = J/m³, i.e. energy per unit volume. Divide every term by $\rho g$ and you get the head form, with each term a length.`},
+{c:'Homogeneity',t:'Darcy–Weisbach friction factor',q:String.raw`Head loss in a pipe is $h_f=f\,\dfrac{L}{D}\,\dfrac{V^2}{2g}$. What dimensions must $f$ have? Would the numerical value of $f$ change if you worked in feet instead of metres?`,h:[String.raw`$h_f$ is a head, so it's a length.`,String.raw`Find the dimensions of $(L/D)(V^2/2g)$ and compare them with $h_f$.`],s:String.raw`$\dfrac{L}{D}\dfrac{V^2}{2g}\Rightarrow(1)\dfrac{L^2T^{-2}}{LT^{-2}}=L$, which already equals $[h_f]$, so $f$ must be dimensionless. A dimensionless number has the same value in any consistent unit system, so $f$ doesn't change. That's the advantage over Manning's $n$ in the previous problem.`},
+{c:'Homogeneity',t:'Spot the error',q:String.raw`A student writes the total head as $h=z+\dfrac{p}{\rho}+\dfrac{v^2}{2g}$. Use dimensional homogeneity to find the incorrect term and fix it.`,h:[String.raw`Every additive term must have the dimension of $h$, a length.`,String.raw`Work out $p/\rho$: $(ML^{-1}T^{-2})/(ML^{-3})$.`],s:String.raw`$z\to L$, $v^2/2g\to L$, but $p/\rho\to L^2T^{-2}$ (energy per unit mass). The fix is to divide by $g$ as well: $p/(\rho g)\to L$, the pressure head. The correct equation is $h=z+\dfrac{p}{\rho g}+\dfrac{v^2}{2g}$.`},
+{c:'Pi theorem',t:'Why mass drops out of a pendulum',q:String.raw`The period $\tau$ of a simple pendulum might depend on string length $L$, bob mass $m$ and gravity $g$. Use the Pi theorem to find the form of $\tau=f(L,m,g)$.`,h:[String.raw`$n=4$ variables, $j=3$ dimensions (M, L, T), so $k=n-j=1$ group. One π-group means $\pi_1=$ constant.`,String.raw`Look at which variable contains M. If only one variable has a given dimension, it can't appear in any dimensionless group.`],s:String.raw`Only $m$ contains M, so $m$ can't be balanced and drops out. The group from $\tau,L,g$: $\pi_1=\tau\,g^{a}L^{b}$ gives $T: 1-2a=0\Rightarrow a=\tfrac12$ and $L: a+b=0\Rightarrow b=-\tfrac12$, so $\pi_1=\tau\sqrt{g/L}=C$ and $\tau=C\sqrt{L/g}$. Experiments (or theory) give $C=2\pi$. Dimensional analysis gives the form, and experiments give the constant.`},
+{c:'Pi theorem',t:'Weir discharge (only two dimensions)',q:String.raw`Discharge $Q$ over a sharp-crested rectangular weir depends on head $H$, crest width $b$ and gravity $g$ (neglect viscosity and surface tension). Find the π-groups and show how the classic weir equation $Q=C\,b\sqrt{g}\,H^{3/2}$ follows.`,h:[String.raw`There's no mass anywhere, so $j=2$ (L and T). With $n=4$, $k=2$. Pick $H$ and $g$ as repeating variables.`,String.raw`$\pi_1=QH^ag^b$: balance L ($3+a+b=0$) and T ($-1-2b=0$). For the last step, if the weir is wide, doubling $b$ should double $Q$.`],s:String.raw`$b=-\tfrac12$, $a=-\tfrac52$, so $\pi_1=\dfrac{Q}{g^{1/2}H^{5/2}}$ and $\pi_2=\dfrac{b}{H}$. Then $\dfrac{Q}{\sqrt g H^{5/2}}=\phi\!\left(\dfrac bH\right)$. If $Q\propto b$, $\phi$ must be linear: $\phi=C\,b/H$, so $Q=C\,b\sqrt g\,H^{3/2}$.`},
+{c:'Pi theorem',t:'Pressure drop in a rough pipe',q:String.raw`The pressure drop per unit length $\Delta p/\ell$ in a pipe depends on diameter $D$, mean velocity $V$, density $\rho$, viscosity $\mu$ and wall roughness $\varepsilon$. Find the π-groups using $D$, $V$, $\rho$ as repeating variables. Write the final functional relationship.`,h:[String.raw`$n=6$, $j=3$, so $k=3$. $[\Delta p/\ell]=ML^{-2}T^{-2}$.`,String.raw`$\varepsilon$ is a length, so $\varepsilon/D$ is a π-group by inspection. The $\mu$ group should be recognisable after you invert it.`],s:String.raw`$\pi_1=\dfrac{(\Delta p/\ell)D}{\rho V^2}$, $\ \pi_2=\dfrac{\mu}{\rho VD}\to Re=\dfrac{\rho VD}{\mu}$, $\ \pi_3=\dfrac{\varepsilon}{D}$. So $\dfrac{(\Delta p/\ell)D}{\rho V^2}=\phi\!\left(Re,\dfrac{\varepsilon}{D}\right)$. That's exactly what the Moody diagram plots ($f=2\pi_1$ up to the factor convention).`},
+{c:'Similarity & scaling',t:'Ship drag: when you can\'t match everything',q:String.raw`Drag on a ship depends on $V$, length $L$, $\rho$, $\mu$ and $g$ (waves). (a) Show that $C_D=F/(\rho V^2L^2)=\phi(Re,Fr)$ with $Fr=V/\sqrt{gL}$. (b) A 1:25 model is tested in water. What model speed is required by Froude similarity, and what speed by Reynolds similarity? Can both be met?`,h:[String.raw`$n=6$, $j=3$, so $k=3$: one dependent group and two independent groups.`,String.raw`Froude: $V_m/V_p=\sqrt{L_m/L_p}$. Reynolds with the same fluid: $V_mL_m=V_pL_p$.`],s:String.raw`(a) The repeating variables $\rho,V,L$ give $C_D$, $Re$ and $Fr$.<br>(b) Froude: $V_m=V_p/\sqrt{25}=V_p/5$. Reynolds: $V_m=25V_p$. These conflict by a factor of 125, so complete dynamic similarity is impossible with water. In practice engineers match $Fr$ (wave drag) and correct the friction drag separately, which is called incomplete similarity.`},
+{c:'Similarity & scaling',t:'Wind-tunnel car (a new variant)',q:String.raw`A car's drag is needed at 50 mi/h in air at 25 °C ($\rho=1.184$ kg/m³, $\mu=1.849\times10^{-5}$ kg/(m·s)). A 1:5 scale model is tested in a wind tunnel at 5 °C ($\rho=1.269$, $\mu=1.754\times10^{-5}$). (a) What tunnel speed gives similarity? (b) The model drag is 21.2 lbf. Predict the prototype drag.`,h:[String.raw`Match Reynolds number: $V_m=V_p\left(\dfrac{\mu_m}{\mu_p}\right)\left(\dfrac{\rho_p}{\rho_m}\right)\left(\dfrac{L_p}{L_m}\right)$. Units cancel in the ratios, so you can keep mi/h.`,String.raw`Then match $C_D$: $F_p=F_m\left(\dfrac{\rho_p}{\rho_m}\right)\left(\dfrac{V_p}{V_m}\right)^2\left(\dfrac{L_p}{L_m}\right)^2$.`],s:String.raw`(a) $V_m=50(0.9486)(0.9330)(5)\approx221$ mi/h.<br>(b) $F_p=21.2(0.9330)(50/221.3)^2(25)\approx25.2$ lbf.<br>Note that 221 mi/h is about Mach 0.29, right at the edge of the incompressible assumption. Also, substituting (a) into (b) gives $F_p=F_m(\rho_m/\rho_p)(\mu_p/\mu_m)^2$, so the predicted drag doesn't depend on the chosen speed at all.`},
+{c:'Similarity & scaling',t:'Oil valve tested with water',q:String.raw`A valve that will carry oil ($\rho=900$ kg/m³, $\mu=0.09$ Pa·s) at 2 m/s is studied with a 1:10 model in water ($\rho=1000$, $\mu=0.001$). Using $\dfrac{\Delta p}{\rho V^2}=\phi\!\left(\dfrac hd,\dfrac{\rho Vd}{\mu}\right)$: (a) What water velocity is needed? (b) The model $\Delta p$ is 0.5 kPa. What is the prototype $\Delta p$? (c) What is $Q_p/Q_m$?`,h:[String.raw`Geometric similarity fixes $h/d$. Equate $Re$ to get $V_m$.`,String.raw`Equal $\pi_1$ gives $\Delta p_p/\Delta p_m=(\rho_p/\rho_m)(V_p/V_m)^2$, and $Q\propto Vd^2$.`],s:String.raw`(a) $V_m=V_p\dfrac{\rho_p}{\rho_m}\dfrac{d_p}{d_m}\dfrac{\mu_m}{\mu_p}=2(0.9)(10)(0.0111)=0.20$ m/s.<br>(b) $\Delta p_p=0.5(0.9)(10)^2=45$ kPa.<br>(c) $Q_p/Q_m=(V_p/V_m)(d_p/d_m)^2=10\times100=1000$.`},
+{c:'Similarity & scaling',t:'Spillway model (Froude scaling)',q:String.raw`A 1:25 model of a dam spillway is built. Gravity dominates, so Froude similarity applies (same fluid). (a) The design flood is 500 m³/s. What model discharge is needed? (b) The model velocity at the toe is 0.8 m/s. What is the prototype velocity? (c) A model gate takes 2 min to close. What is the equivalent prototype time? (d) What is the force ratio?`,h:[String.raw`With $L_r=L_p/L_m=25$ and equal $Fr$: $V_r=L_r^{1/2}$.`,String.raw`Build the rest from $V_r$: $Q_r=V_rL_r^2$, $t_r=L_r/V_r$, $F_r=\rho_rL_r^3$ (from $F\sim\rho V^2L^2$).`],s:String.raw`$V_r=5$, $Q_r=25^{5/2}=3125$, $t_r=5$, $F_r=25^3=15\,625$.<br>(a) $Q_m=500/3125=0.16$ m³/s. (b) $V_p=4.0$ m/s. (c) $t_p=10$ min. (d) Prototype forces are 15,625× the model forces.`},
+{c:'Conservation laws',t:'First-order decay (mass balance in a closed tank)',q:String.raw`A tracer with an 8-day half-life is at 100 Bq/L in a closed, well-mixed tank. The mass balance is $dC/dt=-kC$. (a) Find $k$. (b) What is $C$ after 30 days? (c) When does $C$ reach 1 Bq/L?`,h:[String.raw`Separate and integrate: $C=C_0e^{-kt}$.`,String.raw`At the half-life, $C/C_0=\tfrac12$, so $k=\ln2/t_{1/2}$. Check dimensions: $k$ is in $T^{-1}$.`],s:String.raw`(a) $k=0.693/8=0.0866$ d⁻¹. (b) $C=100e^{-0.0866(30)}=7.43$ Bq/L. (c) $t=\ln(100)/k=4.605/0.0866\approx53$ days.`},
+{c:'Conservation laws',t:'Monthly lake water budget',q:String.raw`A 2.0 km² lake has impervious sides and bottom. Over a 30-day month, mean inflow is 3.0 m³/s, mean outflow is 2.6 m³/s and rainfall is 80 mm. The water level rose 0.45 m. Find the evaporation in mm.`,h:[String.raw`Conservation of mass: $\Delta S=(I-O)\Delta t+P-E$. Put everything in the same unit, either volume or depth over the lake.`,String.raw`$\Delta t=30\times86\,400=2.592\times10^6$ s. Convert the net stream volume to depth by dividing by the area.`],s:String.raw`Net stream volume $=0.4\times2.592\times10^6=1.037\times10^6$ m³, which is $0.518$ m over 2×10⁶ m². Then $E=0.518+0.080-0.450=0.148$ m $\approx$ <b>148 mm</b>.`},
+{c:'Conservation laws',t:'Venturi meter (Bernoulli + continuity)',q:String.raw`Water flows through a horizontal venturi from $D_1=10$ cm ($p_1=120$ kPa) to a throat $D_2=5$ cm ($p_2=90$ kPa). Neglect losses. Find $V_1$, $V_2$ and $Q$.`,h:[String.raw`Continuity: $A_1V_1=A_2V_2$. Halving the diameter quarters the area.`,String.raw`Bernoulli with $z_1=z_2$: $p_1-p_2=\tfrac12\rho(V_2^2-V_1^2)$. Substitute $V_2=4V_1$.`],s:String.raw`$30\,000=\tfrac12(1000)(16-1)V_1^2=7500V_1^2\Rightarrow V_1=2.0$ m/s, $V_2=8.0$ m/s. $Q=\tfrac{\pi}{4}(0.1)^2(2)=0.0157$ m³/s (15.7 L/s).`},
+{c:'Conservation laws',t:'Hydropower loss in horsepower',q:String.raw`A turbine receives 50 m³/s under an 80 m head and is 90% efficient. Find the input power, output power and power lost, in MW and in hp (1 hp = 745.7 W).`,h:[String.raw`Hydraulic power is energy per unit weight × weight flow: $P=\rho gQH$. Check that $(ML^{-3})(LT^{-2})(L^3T^{-1})(L)=ML^2T^{-3}$ (watts).`,String.raw`$P_{out}=\eta P_{in}$, and $P_{loss}=(1-\eta)P_{in}$.`],s:String.raw`$P_{in}=1000(9.81)(50)(80)=39.24$ MW; $P_{out}=35.32$ MW; $P_{loss}=3.92$ MW $=3.924\times10^6/745.7\approx5260$ hp.`}
+];
+const QZ=[
+{q:String.raw`The dimensions of dynamic viscosity $\mu$ are:`,o:[String.raw`$ML^{-1}T^{-1}$`,String.raw`$L^{2}T^{-1}$`,String.raw`$MLT^{-2}$`,String.raw`$ML^{-2}T^{-2}$`],a:0,h:String.raw`$\mu=\tau/(du/dy)$, which is stress divided by $T^{-1}$.`,e:String.raw`$ML^{-1}T^{-2}\div T^{-1}=ML^{-1}T^{-1}$ (Pa·s). $L^2T^{-1}$ is kinematic viscosity.`},
+{q:'Which of these is NOT one of the seven SI primary dimensions?',o:['Amount of matter','Force','Electric current','Luminous intensity (amount of light)'],a:1,h:'Force is defined through Newton\'s second law.',e:String.raw`Force is derived: $F=ma\Rightarrow MLT^{-2}$.`},
+{q:String.raw`Hydraulic conductivity $K$ in $Q=KA\,\Delta h/\Delta x$ has dimensions:`,o:[String.raw`$L^2$`,String.raw`$L^2T^{-1}$`,String.raw`$LT^{-1}$`,'Dimensionless'],a:2,h:String.raw`$\Delta h/\Delta x$ is dimensionless.`,e:String.raw`$K=Q/A=L^3T^{-1}/L^2=LT^{-1}$, the same as a velocity.`},
+{q:String.raw`Intrinsic permeability $k_i=K\mu/\gamma$ has dimensions:`,o:[String.raw`$LT^{-1}$`,String.raw`$L^2$`,String.raw`$ML^{-3}$`,'Dimensionless'],a:1,h:String.raw`$\gamma=\rho g\to ML^{-2}T^{-2}$.`,e:String.raw`$(LT^{-1})(ML^{-1}T^{-1})/(ML^{-2}T^{-2})=L^2$. It's a property of the medium only.`},
+{q:String.raw`Each term in $z+\dfrac{p}{\rho g}+\dfrac{v^2}{2g}=h$ represents energy per unit ___ and has dimension ___.`,o:['mass; $L^2T^{-2}$','volume; $ML^{-1}T^{-2}$','weight; $L$','time; $ML^2T^{-3}$'],a:2,h:'This is the hydraulic head form.',e:'Energy ÷ weight = (N·m)/N = m. Head is a length.'},
+{q:String.raw`In $mgz+PV+\tfrac12mv^2=C$, the constant $C$ has units of:`,o:['Dimensionless','N','J (N·m)','Pa'],a:2,h:'Each term is an energy.',e:String.raw`$C\to ML^2T^{-2}$ = kg·m²/s² = N·m = J.`},
+{q:'A problem has n = 7 variables involving j = 3 primary dimensions. How many π-groups are there?',o:['3','4','7','10'],a:1,h:'k = n − j.',e:'k = 7 − 3 = 4 independent dimensionless groups.'},
+{q:'Repeating variables in the Pi method must:',o:['Include the dependent variable','Be dimensionless','Together contain all the primary dimensions, without the dependent variable','Be chosen to include viscosity'],a:2,h:'You want the dependent variable to appear in only one group.',e:'Choose geometric, kinematic and dynamic variables (e.g. d, v, ρ) that span M, L, T. Never use the dependent variable or a dimensionless one.'},
+{q:'A model of a spillway (free surface, gravity-dominated) should be designed to match the:',o:['Reynolds number','Froude number','Mach number','Weber number'],a:1,h:'Which force dominates open-channel flow over a spillway?',e:String.raw`$Fr=V/\sqrt{gL}$, the ratio of inertia to gravity.`},
+{q:String.raw`Under Froude similarity with a 1:16 model, $Q_p/Q_m$ equals:`,o:['4','64','256','1024'],a:3,h:String.raw`$Q_r=V_rL_r^2$ with $V_r=L_r^{1/2}$.`,e:String.raw`$Q_r=L_r^{5/2}=16^{2.5}=1024$.`},
+{q:'Same fluid, 1:4 scale model, Reynolds similarity. The model velocity must be:',o:['¼ of prototype','½ of prototype','Equal to prototype','4 × prototype'],a:3,h:String.raw`$V_mL_m=V_pL_p$ when $\rho$ and $\mu$ are unchanged.`,e:String.raw`$V_m=V_p(L_p/L_m)=4V_p$. That's why wind-tunnel speeds get large.`},
+{q:'Kinematic similarity means:',o:['Model and prototype have the same shape','Velocity fields are proportional by a constant scale factor','All forces scale by a constant factor','Fluid properties are identical'],a:1,h:'"Kinematic" refers to motion.',e:'Geometric = shape, kinematic = velocity field, dynamic = forces.'},
+{q:'In an incompressible pipe, the diameter is halved. The velocity becomes:',o:['½×','2×','4×','8×'],a:2,h:String.raw`$A\propto D^2$ and $Q=AV$ is constant.`,e:String.raw`$V_2=V_1(D_1/D_2)^2=4V_1$.`},
+{q:'A turbine takes 30 m³/s under a 50 m head and is 80% efficient. The power lost is about:',o:['2.94 MW','3.68 MW','11.77 MW','14.72 MW'],a:0,h:String.raw`$P_{in}=\rho gQH$, then multiply by $(1-\eta)$.`,e:String.raw`$P_{in}=14.72$ MW, $P_{out}=11.77$ MW, loss $=0.2\times14.72=2.94$ MW.`},
+{q:'In the pendulum analysis τ = f(L, m, g), mass drops out because:',o:['Mass is small','m is the only variable containing M','Gravity cancels it','The Pi theorem ignores mass'],a:1,h:'Try to build a dimensionless group that includes m.',e:'No other variable can cancel M, so m can\'t enter any π-group.'},
+{q:String.raw`The drag coefficient obtained from $F_D=f(D,v,\rho,\mu)$ is:`,o:[String.raw`$\dfrac{F_D}{\rho v D}$`,String.raw`$\dfrac{F_D}{\rho v^2D^2}$`,String.raw`$\dfrac{F_D}{\mu v}$`,String.raw`$\dfrac{F_D\mu}{\rho v^2}$`],a:1,h:String.raw`Repeating variables $\rho,v,D$; $[F]=MLT^{-2}$.`,e:String.raw`$\rho v^2D^2\to(ML^{-3})(L^2T^{-2})(L^2)=MLT^{-2}$ ✓, so $C_D=F_D/(\rho v^2D^2)=f(Re)$.`}
+];
+const FC=[
+['Dimension vs unit','A dimension is a measure of a physical quantity (length). A unit assigns a number to it (m, ft).'],
+['The 7 primary dimensions','Mass M, length L, time T, temperature Θ, electric current I, amount of light C, amount of matter N.'],
+['Force',String.raw`$MLT^{-2}$ (N = kg·m/s²)`],['Pressure / stress',String.raw`$ML^{-1}T^{-2}$ (Pa = N/m² = J/m³)`],
+['Energy / work',String.raw`$ML^{2}T^{-2}$ (J = N·m)`],['Power',String.raw`$ML^{2}T^{-3}$ (W = J/s)`],
+['Specific weight γ',String.raw`$\gamma=\rho g\to ML^{-2}T^{-2}$ (N/m³)`],
+['Dynamic viscosity μ',String.raw`$ML^{-1}T^{-1}$ (Pa·s)`],['Kinematic viscosity ν',String.raw`$\nu=\mu/\rho\to L^2T^{-1}$ (m²/s)`],
+['Hydraulic conductivity K',String.raw`$LT^{-1}$, depends on the medium and the fluid`],['Intrinsic permeability kᵢ',String.raw`$L^2$, depends on the medium only; $K=k_i\gamma/\mu$`],
+['Transmissivity T',String.raw`$T=Kb\to L^2T^{-1}$`],
+['Dimensional homogeneity','Every additive term in an equation must have the same dimensions.'],
+['Three forms of Bernoulli',String.raw`Per volume: $p+\tfrac12\rho v^2+\rho gz$ [Pa]<br>Per mass: $p/\rho+v^2/2+gz$ [J/kg]<br>Per weight: $p/\rho g+v^2/2g+z$ [m]`],
+['Buckingham Pi theorem',String.raw`$n$ variables in $j$ primary dimensions → $k=n-j$ independent dimensionless π-groups.`],
+['The 5 steps of the Pi method','1) List variables, write y = f(…). 2) Choose repeating variables. 3) Count k = n − j. 4) Form each π and equate exponents of M, L, T. 5) Write π₁ = f(π₂, …) and recognise named groups.'],
+['Rules for repeating variables','Together they span all the dimensions. Exclude the dependent variable and any dimensionless variable. A good set is geometric (d), kinematic (v), dynamic (ρ).'],
+['Geometric similarity','Same shape: every length is scaled by one constant factor.'],['Kinematic similarity','Velocity fields are proportional (same streamline pattern).'],
+['Dynamic similarity','All forces (inertia, gravity, viscous…) are in the same ratio. In practice, all independent π-groups are matched.'],
+['If all independent π match…',String.raw`…the dependent π matches too: $\pi_{1,m}=\pi_{1,p}$, so model results scale to the prototype.`],
+['Reynolds number',String.raw`$Re=\dfrac{\rho vD}{\mu}=\dfrac{vD}{\nu}$, inertia / viscous. Match it for closed conduits and drag.`],
+['Froude number',String.raw`$Fr=\dfrac{V}{\sqrt{gL}}$, inertia / gravity. Match it for free-surface flows.`],
+['Drag coefficient',String.raw`$C_D=\dfrac{F_D}{\rho v^2D^2}=f(Re)$ (often written with ½ and area)`],
+['Euler / pressure group',String.raw`$\dfrac{\Delta p}{\rho v^2}$, so $\dfrac{\Delta p_p}{\Delta p_m}=\dfrac{\rho_p}{\rho_m}\left(\dfrac{v_p}{v_m}\right)^2$`],
+['Reynolds-scaling velocity',String.raw`$\dfrac{v_p}{v_m}=\dfrac{\rho_m}{\rho_p}\dfrac{d_m}{d_p}\dfrac{\mu_p}{\mu_m}$`],
+['Froude scaling ratios',String.raw`$V_r=L_r^{1/2},\ Q_r=L_r^{5/2},\ t_r=L_r^{1/2},\ F_r=L_r^{3}$ (same fluid)`],
+['Conservation law in words','Rate of change of storage = inflow − outflow ± sources/sinks.'],
+['Continuity (steady, incompressible)',String.raw`$Q=A_1V_1=A_2V_2$`],
+['Water budget',String.raw`$\Delta S=(I-O)\Delta t+P-E-F$. Convert everything to one unit (depth or volume) first.`],
+['First-order decay',String.raw`$\dfrac{dC}{dt}=-kC\Rightarrow C=C_0e^{-kt},\ k=\dfrac{\ln2}{t_{1/2}}$`],
+['Hydraulic power & efficiency',String.raw`$P=\rho gQH$; $\ \eta=P_{out}/P_{in}$; $\ P_{loss}=(1-\eta)P_{in}$; 1 hp = 745.7 W`]
+];
+const $=s=>document.querySelector(s);
+const st=(()=>{try{return JSON.parse(localStorage.getItem('egn6430m1')||'{}')}catch(e){return{}}})();
+st.ex=st.ex||{};st.qz=st.qz||{};st.fc=st.fc||{};
+const save=()=>{try{localStorage.setItem('egn6430m1',JSON.stringify(st))}catch(e){}};
+const tz=el=>{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{})};
+const stats=()=>{$('#sEx').textContent=Object.values(st.ex).filter(Boolean).length+'/'+EX.length;const n=Object.keys(st.qz).length,c=Object.entries(st.qz).filter(([i,v])=>QZ[i].a===v).length;$('#sQz').textContent=n?c+'/'+n:'–';$('#sFc').textContent=Object.values(st.fc).filter(v=>v===1).length+'/'+FC.length;$('#qzScore').textContent=n?`${c} correct of ${n} answered (${QZ.length} total)`:'0 answered';$('#qzBar').style.width=(n/QZ.length*100)+'%'};
+/* tabs */
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));['ex','qz','fc'].forEach(id=>$('#'+id).classList.toggle('hide',id!==b.dataset.t));try{localStorage.setItem('egn6430tab',b.dataset.t)}catch(e){}}));
+try{const t=localStorage.getItem('egn6430tab');if(t)document.querySelector(`nav button[data-t="${t}"]`)?.click()}catch(e){}
+/* exercises */
+const cats=['All',...new Set(EX.map(e=>e.c))];let cat='All';
+$('#exChips').innerHTML=cats.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c==='All'}">${c}</button>`).join('');
+$('#exList').innerHTML=EX.map((e,i)=>`<article class="box${st.ex[i]?' done':''}" data-c="${e.c}" id="e${i}"><div class="bh"><h3>${i+1}. ${e.t}</h3><span class="tag">${e.c}</span></div><div class="q">${e.q}</div>${e.h.map((h,j)=>`<details><summary>Hint ${j+1}</summary><div class="dv">${h}</div></details>`).join('')}<details class="sol"><summary>Solution</summary><div class="dv">${e.s}</div></details><label class="mk"><input type="checkbox" data-i="${i}"${st.ex[i]?' checked':''}> I solved this</label></article>`).join('');
+$('#exChips').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;cat=b.dataset.c;document.querySelectorAll('#exChips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('#exList .box').forEach(x=>x.classList.toggle('hide',cat!=='All'&&x.dataset.c!==cat))});
+$('#exList').addEventListener('change',ev=>{const i=ev.target.dataset.i;if(i==null)return;st.ex[i]=ev.target.checked;$('#e'+i).classList.toggle('done',ev.target.checked);save();stats()});
+/* quiz */
+const drawQ=()=>{$('#qzList').innerHTML=QZ.map((q,i)=>{const ans=st.qz[i];const done=ans!==undefined;return `<article class="box" id="q${i}"><div class="bh"><h3>Q${i+1}</h3></div><div class="q">${q.q}</div><div class="opts">${q.o.map((o,j)=>`<button class="opt${done&&j===q.a?' r':''}${done&&j===ans&&ans!==q.a?' w':''}" data-q="${i}" data-o="${j}"${done?' disabled':''}>${String.fromCharCode(97+j)}) ${o}</button>`).join('')}</div>${done?`<p class="fb"><b class="${ans===q.a?'r':'w'}">${ans===q.a?'Correct.':'Not quite.'}</b> ${q.e}</p>`:`<details><summary>Hint</summary><div class="dv">${q.h}</div></details>`}</article>`}).join('');tz($('#qzList'))};
+$('#qzList').addEventListener('click',ev=>{const b=ev.target.closest('.opt');if(!b||b.disabled)return;const i=+b.dataset.q;st.qz[i]=+b.dataset.o;save();stats();const q=QZ[i],el=$('#q'+i),ans=st.qz[i];el.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add('r');if(j===ans&&ans!==q.a)x.classList.add('w')});el.querySelector('details')?.remove();el.insertAdjacentHTML('beforeend',`<p class="fb"><b class="${ans===q.a?'r':'w'}">${ans===q.a?'Correct.':'Not quite.'}</b> ${q.e}</p>`);tz(el)});
+$('#qzReset').addEventListener('click',()=>{st.qz={};save();stats();drawQ()});
+/* flashcards */
+let order=FC.map((_,i)=>i),pos=0,back=false,onlyRev=false;
+const deck=()=>onlyRev?order.filter(i=>st.fc[i]!==1):order;
+const show=()=>{const d=deck(),c=$('#card');if(!d.length){c.className='card';c.innerHTML='<div>You marked every card as known. Switch to "All cards" to review again.</div>';$('#fcPos').textContent='';return}pos=(pos+d.length)%d.length;const i=d[pos],f=FC[i];c.className='card'+(back?' back':'');c.innerHTML=`<div><small>${back?'Answer':'Term'}${st.fc[i]===1?' · known':st.fc[i]===0?' · still learning':''}</small>${back?f[1]:f[0]}</div>`;$('#fcPos').textContent=`Card ${pos+1} of ${d.length}`;tz(c)};
+const flip=()=>{back=!back;show()},go=n=>{pos+=n;back=false;show()};
+$('#card').addEventListener('click',flip);
+$('#fcPrev').addEventListener('click',()=>go(-1));$('#fcNext').addEventListener('click',()=>go(1));
+const mark=v=>{const d=deck();if(!d.length)return;st.fc[d[pos]]=v;save();stats();if(onlyRev&&v===1){back=false;show()}else go(1)};
+$('#fcGood').addEventListener('click',()=>mark(1));$('#fcBad').addEventListener('click',()=>mark(0));
+const setChip=(a)=>{$('#fcAll').setAttribute('aria-pressed',!a);$('#fcRev').setAttribute('aria-pressed',a)};
+$('#fcAll').addEventListener('click',()=>{onlyRev=false;setChip(false);pos=0;back=false;show()});
+$('#fcRev').addEventListener('click',()=>{onlyRev=true;setChip(true);pos=0;back=false;show()});
+$('#fcShuf').addEventListener('click',()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}pos=0;back=false;show()});
+document.addEventListener('keydown',ev=>{if($('#fc').classList.contains('hide')||/INPUT|TEXTAREA/.test(ev.target.tagName))return;if(ev.key==='ArrowRight')go(1);else if(ev.key==='ArrowLeft')go(-1);else if(ev.key===' '&&(ev.target===document.body||ev.target.id==='card')){ev.preventDefault();flip()}});
+drawQ();show();stats();
+}
+</script>
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+</body></html>
